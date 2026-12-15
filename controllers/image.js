@@ -19,7 +19,8 @@ const handleImage = (req, res, db) => {
 	.increment('entries', 1)
 	.returning('entries')
 	.then(entries => {
-  		res.json(entries[0]);
+		const row = entries[0];
+		res.json(row && row.entries !== undefined ? row.entries : row);
   })
   .catch(err => res.status(400).json('Unable to get entries'))
 }

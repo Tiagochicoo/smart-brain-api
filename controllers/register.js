@@ -12,10 +12,12 @@ const handleRegister = (req, res, db, bcrypt) => {
 		.into('login')
 		.returning('email')
 		.then(loginEmail => {
+			const row = loginEmail[0];
+			const email = row && row.email ? row.email : row;
 			return trx('users')
 			.returning('*')
 			.insert({
-				email: loginEmail[0],
+				email: email,
 				name: name,
 				joined: new Date()
 			}).then(user => {
